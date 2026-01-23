@@ -1,0 +1,12 @@
+<%# app/views/vehicles/index.html.erb %>
+<h1>Registered Vehicles</h1>
+<%= link_to 'New Vehicle', new_vehicle_path %>
+<ul>
+  <% @vehicles.each do |vehicle| %>
+    <li>
+      Vehicle ID: <%= vehicle.vehicle_id %>
+      (<%= link_to 'Edit', edit_vehicle_path(vehicle) %> |
+      <%= link_to 'Delete', vehicle_path(vehicle), method: :delete, data: { confirm: 'Are you sure?' } %>)
+    </li>
+  <% end %>
+</ul>

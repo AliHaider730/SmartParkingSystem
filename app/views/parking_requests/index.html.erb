@@ -1,0 +1,10 @@
+<%# app/views/parking_requests/index.html.erb %>
+<h1>Parking Requests</h1>
+<ul>
+  <% @parking_requests.each do |request| %>
+    <li>
+      Vehicle ID: <%= request.vehicle_id %> - Status: <%= request.status %>
+      (<%= link_to 'Show', parking_request_path(request) %>)
+    </li>
+  <% end %>
+</ul>

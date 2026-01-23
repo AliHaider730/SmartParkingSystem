@@ -1,0 +1,25 @@
+<h1>Analytics Dashboard</h1>
+
+<div>
+  <h2>Average Parking Duration</h2>
+  <p><%= @average_parking_duration %> hours</p>
+</div>
+
+<div>
+  <h2>Zone Utilization Rates</h2>
+  <ul>
+    <% @zone_utilization_rates.each do |zone, rate| %>
+      <li><%= zone.name %>: <%= rate %> %</li>
+    <% end %>
+  </ul>
+</div>
+
+<div>
+  <h2>Total Parking Requests</h2>
+  <p><%= @total_requests %></p>
+</div>
+
+<div>
+  <h2>Cancelled Requests</h2>
+  <p><%= @cancelled_requests %></p>
+</div>

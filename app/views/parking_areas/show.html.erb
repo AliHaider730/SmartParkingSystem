@@ -1,0 +1,11 @@
+<h1><%= @parking_area.name %></h1>
+<h2>Parking Slots</h2>
+<ul>
+  <% @parking_area.parking_slots.each do |slot| %>
+    <li>
+      Slot <%= slot.slot_number %> - <%= slot.available ? 'Available' : 'Occupied' %>
+    </li>
+  <% end %>
+</ul>
+<%= link_to 'Add Parking Slot', new_zone_parking_area_parking_slot_path(@zone, @parking_area) %>
+<%= link_to 'Back', zone_parking_areas_path(@zone) %>

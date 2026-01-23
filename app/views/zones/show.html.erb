@@ -1,0 +1,9 @@
+<h1><%= @zone.name %></h1>
+<h2>Parking Areas</h2>
+<ul>
+  <% @zone.parking_areas.each do |area| %>
+    <li><%= link_to area.name, zone_parking_area_path(@zone, area) %></li>
+  <% end %>
+</ul>
+<%= link_to 'Add Parking Area', new_zone_parking_area_path(@zone) %>
+<%= link_to 'Back', zones_path %>

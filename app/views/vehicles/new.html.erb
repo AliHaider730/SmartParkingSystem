@@ -1,0 +1,16 @@
+<%# app/views/vehicles/new.html.erb %>
+<h1>New Vehicle</h1>
+<%= form_with model: @vehicle do |form| %>
+  <div>
+    <%= form.label :vehicle_id %>
+    <%= form.text_field :vehicle_id %>
+  </div>
+  <div>
+    <%= form.label :preferred_zone %>
+    <%= form.number_field :preferred_zone %>
+  </div>
+  <div>
+    <%= form.submit 'Register Vehicle' %>
+  </div>
+<% end %>
+<%= link_to 'Back', vehicles_path %>

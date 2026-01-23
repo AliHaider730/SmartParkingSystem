@@ -1,0 +1,12 @@
+<%# app/views/parking_requests/new.html.erb %>
+<h1>New Parking Request</h1>
+<%= form_with model: @parking_request do |form| %>
+  <%= form.label :vehicle_id %>
+  <%= form.select :vehicle_id, Vehicle.all.pluck(:vehicle_id, :id) %>
+  
+  <%= form.label :requested_zone %>
+  <%= form.select :requested_zone, Zone.all.pluck(:name, :id) %>
+  
+  <%= form.submit 'Submit Request' %>
+<% end %>
+<%= link_to 'Back', parking_requests_path %>

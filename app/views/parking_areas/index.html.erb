@@ -1,0 +1,12 @@
+<h1>Parking Areas in <%= @zone.name %></h1>
+<%= link_to 'New Parking Slot', new_zone_parking_area_parking_slot_path(@zone, @parking_area) %>
+<ul>
+  <% @parking_areas.each do |area| %>
+    <li>
+      <%= link_to area.name, zone_parking_area_path(@zone, area) %>
+      (<%= link_to 'Edit', edit_zone_parking_area_path(@zone, area) %> |
+      <%= link_to 'Delete', zone_parking_area_path(@zone, area), method: :delete, data: { confirm: 'Are you sure?' } %>)
+    </li>
+  <% end %>
+</ul>
+<%= link_to 'Back', zones_path %>

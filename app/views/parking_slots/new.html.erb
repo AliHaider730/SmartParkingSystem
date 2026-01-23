@@ -1,0 +1,16 @@
+<h1>New Parking Slot</h1>
+<%= form_with model: [@parking_area.zone, @parking_area, @parking_slot] do |form| %>
+  <div>
+    <%= form.label :slot_number %>
+    <%= form.number_field :slot_number %>
+  </div>
+  <div>
+    <%= form.label :available %>
+    <%= form.select :available, [['Available', true], ['Occupied', false]], {}, { class: "your-style" } %>
+  </div>
+  <div>
+    <%= form.submit 'Create Parking Slot' %>
+  </div>
+<% end %>
+
+<%= link_to 'Back', zone_parking_area_parking_slots_path(@parking_area.zone, @parking_area) %>
